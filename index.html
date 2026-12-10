@@ -1,11 +1,13 @@
 <!doctype html>
 <html lang="ru">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#f4e7dd">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <title>Хомяк — дневник питания</title>
+
 <style>
 :root{--bg:#f4e7dd;--paper:#fff9f1;--ink:#463832;--muted:#8f7b71;--pink:#e8bdb8;--rose:#c47b7d;--sage:#d1dfc7;--line:#e8d7ca;--gold:#e8cd91}
 *{box-sizing:border-box}
@@ -37,6 +39,8 @@ nav button.active{background:var(--rose);color:white}
 .meal{padding:13px 0;border-bottom:1px solid var(--line)}
 .meal:last-child{border:0}
 .meal h3{margin:0;font-size:15px}
+.meal-title{display:flex;align-items:center;gap:9px}
+.meal-add{width:32px;height:32px;border:0;border-radius:11px;background:#f1e5de;color:var(--rose);font-size:22px;font-weight:700;line-height:1;display:flex;align-items:center;justify-content:center;padding:0}
 .food{display:flex;justify-content:space-between;gap:10px;padding:9px 0;font-size:13px}
 .food small{display:block;color:var(--muted);margin-top:2px}
 button{cursor:pointer}
@@ -59,6 +63,7 @@ footer button.active{color:var(--rose)}
 @media(min-width:600px){.modal{align-items:center}.app{padding-top:28px}}
 </style>
 </head>
+
 <body>
 <main class="app">
 
@@ -254,7 +259,10 @@ return state.entries[selectedDate]||[];
 function totals(){
 return entries().reduce((a,e)=>{
 let x=state.products[e.pi],m=e.g/100;
-a.k+=x.k*m;a.p+=x.p*m;a.f+=x.f*m;a.c+=x.c*m;
+a.k+=x.k*m;
+a.p+=x.p*m;
+a.f+=x.f*m;
+a.c+=x.c*m;
 return a;
 },{k:0,p:0,f:0,c:0});
 }
@@ -269,7 +277,7 @@ $('fval').textContent=`${num(t.f)} / ${g.f} г`;
 $('cval').textContent=`${num(t.c)} / ${g.c} г`;
 $('bar').style.width=Math.min(100,t.k/g.k*100)+'%';
 
-/* Выбираем хомяка по количеству калорий */
+/* Переключение хомяков по калориям */
 let mood;
 
 if(t.k<500){
@@ -306,13 +314,33 @@ $('hamsterImage').alt=mood.title;
 $('hamsterMood').textContent=mood.title;
 $('hamsterText').textContent=mood.text;
 
+/* Приёмы пищи с отдельными кнопками добавления */
 $('meals').innerHTML=['Завтрак','Обед','Ужин','Перекус'].map(meal=>{
 let es=entries().filter(e=>e.meal===meal);
 let kcal=es.reduce((s,e)=>s+state.products[e.pi].k*e.g/100,0);
-return `<div class="meal"><div class="row"><h3>${meal}</h3><span class="small muted">${Math.round(kcal)} ккал</span></div>${es.map(e=>{
+
+return `
+<div class="meal">
+<div class="row">
+<div class="meal-title">
+<h3>${meal}</h3>
+<button class="meal-add" onclick="openAdd('${meal}')" aria-label="Добавить в ${meal}">+</button>
+</div>
+<span class="small muted">${Math.round(kcal)} ккал</span>
+</div>
+${es.map(e=>{
 let p=state.products[e.pi];
-return `<div class="food"><div>${p.name}<small>${e.g} г · Б ${num(p.p*e.g/100)} · Ж ${num(p.f*e.g/100)} · У ${num(p.c*e.g/100)}</small></div><div>${Math.round(p.k*e.g/100)} ккал <button class="ghost" onclick="removeEntry('${e.id}')">×</button></div></div>`;
-}).join('')||'<div class="small muted" style="padding:8px 0">Пока пусто</div>'}</div>`;
+return `
+<div class="food">
+<div>${p.name}
+<small>${e.g} г · Б ${num(p.p*e.g/100)} · Ж ${num(p.f*e.g/100)} · У ${num(p.c*e.g/100)}</small>
+</div>
+<div>${Math.round(p.k*e.g/100)} ккал
+<button class="ghost" onclick="removeEntry('${e.id}')">×</button>
+</div>
+</div>`;
+}).join('')||'<div class="small muted" style="padding:8px 0">Пока пусто</div>'}
+</div>`;
 }).join('');
 
 renderProducts();
@@ -323,14 +351,26 @@ save();
 
 function renderProducts(){
 let q=$('search').value.toLowerCase();
-$('productList').innerHTML=state.products.map((p,i)=>({...p,i})).filter(p=>p.name.toLowerCase().includes(q)).map(p=>`<div class="product"><div><b>${p.name}</b><div class="small muted">Б ${p.p} · Ж ${p.f} · У ${p.c} на 100 г</div></div><b>${p.k} ккал</b></div>`).join('');
+$('productList').innerHTML=state.products.map((p,i)=>({...p,i}))
+.filter(p=>p.name.toLowerCase().includes(q))
+.map(p=>`
+<div class="product">
+<div><b>${p.name}</b>
+<div class="small muted">Б ${p.p} · Ж ${p.f} · У ${p.c} на 100 г</div>
+</div>
+<b>${p.k} ккал</b>
+</div>`).join('');
 }
 
 function renderHistory(){
 let days=Object.keys(state.entries).sort().reverse();
 $('historyList').innerHTML=days.length?days.map(d=>{
 let total=state.entries[d].reduce((a,e)=>a+state.products[e.pi].k*e.g/100,0);
-return `<div class="product"><b>${new Date(d+'T12:00:00').toLocaleDateString('ru-RU',{day:'numeric',month:'long',year:'numeric'})}</b><span>${Math.round(total)} ккал</span></div>`;
+return `
+<div class="product">
+<b>${new Date(d+'T12:00:00').toLocaleDateString('ru-RU',{day:'numeric',month:'long',year:'numeric'})}</b>
+<span>${Math.round(total)} ккал</span>
+</div>`;
 }).join(''):'<p class="muted">Здесь появятся дни, в которые ты добавишь еду.</p>';
 }
 
@@ -345,9 +385,14 @@ state.entries[selectedDate]=entries().filter(e=>e.id!==id);
 render();
 }
 
-function openAdd(){
+function openAdd(meal){
 let pick=$('pick');
 pick.innerHTML=state.products.map((p,i)=>`<option value="${i}">${p.name} · ${p.k} ккал</option>`).join('');
+
+if(meal){
+$('mealPick').value=meal;
+}
+
 $('modal').classList.remove('hidden');
 calc();
 }
@@ -358,15 +403,24 @@ let m=(+$('grams').value||0)/100;
 $('calc').textContent=`${$('grams').value||0} г · ${Math.round(p.k*m)} ккал · Б ${num(p.p*m)} / Ж ${num(p.f*m)} / У ${num(p.c*m)}`;
 }
 
-$('openAdd').onclick=openAdd;
+$('openAdd').onclick=()=>openAdd();
 $('close').onclick=()=>$('modal').classList.add('hidden');
 $('pick').onchange=calc;
 $('grams').oninput=calc;
 
 $('saveFood').onclick=()=>{
-let pi=+$('pick').value,g=+$('grams').value;
+let pi=+$('pick').value;
+let g=+$('grams').value;
+
 if(!g||g<1)return showToast('Укажи вес больше 0 г');
-(state.entries[selectedDate]??=[]).push({id:Date.now().toString(),pi,g,meal:$('mealPick').value});
+
+(state.entries[selectedDate]??=[]).push({
+id:Date.now().toString(),
+pi,
+g,
+meal:$('mealPick').value
+});
+
 $('modal').classList.add('hidden');
 render();
 showToast('Добавлено в дневник 💗');
@@ -376,8 +430,16 @@ $('newProduct').onclick=()=>$('formModal').classList.remove('hidden');
 $('closeForm').onclick=()=>$('formModal').classList.add('hidden');
 
 $('saveProduct').onclick=()=>{
-let name=$('pn').value.trim(),k=+$('pk').value,p=+$('pp').value,f=+$('pf').value,c=+$('pc').value;
-if(!name||!$('pk').value||!$('pp').value||!$('pf').value||!$('pc').value)return showToast('Заполни все поля');
+let name=$('pn').value.trim();
+let k=+$('pk').value;
+let p=+$('pp').value;
+let f=+$('pf').value;
+let c=+$('pc').value;
+
+if(!name||!$('pk').value||!$('pp').value||!$('pf').value||!$('pc').value){
+return showToast('Заполни все поля');
+}
+
 state.products.push({name,k,p,f,c});
 $('formModal').classList.add('hidden');
 ['pn','pk','pp','pf','pc'].forEach(id=>$(id).value='');
@@ -396,7 +458,12 @@ $('goalModal').classList.remove('hidden');
 $('closeGoal').onclick=()=>$('goalModal').classList.add('hidden');
 
 $('saveGoal').onclick=()=>{
-state.goals={k:+$('gk').value||1900,p:+$('gp').value||100,f:+$('gf').value||65,c:+$('gc').value||230};
+state.goals={
+k:+$('gk').value||1900,
+p:+$('gp').value||100,
+f:+$('gf').value||65,
+c:+$('gc').value||230
+};
 $('goalModal').classList.add('hidden');
 render();
 };
@@ -410,8 +477,12 @@ $('search').oninput=renderProducts;
 
 document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{
 currentTab=b.dataset.tab;
-['diary','products','history'].forEach(id=>$(id).classList.toggle('hidden',id!==currentTab));
-document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x.dataset.tab===currentTab));
+['diary','products','history'].forEach(id=>{
+$(id).classList.toggle('hidden',id!==currentTab);
+});
+document.querySelectorAll('[data-tab]').forEach(x=>{
+x.classList.toggle('active',x.dataset.tab===currentTab);
+});
 });
 
 $('exportData').onclick=()=>{
@@ -429,20 +500,29 @@ $('importData').onclick=()=>$('importFile').click();
 $('importFile').onchange=async e=>{
 const file=e.target.files[0];
 if(!file)return;
+
 try{
 const incoming=JSON.parse(await file.text());
-if(!incoming.products||!incoming.entries||!incoming.goals)throw new Error('bad backup');
+
+if(!incoming.products||!incoming.entries||!incoming.goals){
+throw new Error('bad backup');
+}
+
 state=incoming;
 render();
 showToast('Дневник восстановлен 🐹');
+
 }catch(err){
 showToast('Не удалось прочитать копию');
 }
+
 e.target.value='';
 };
 
 if('serviceWorker' in navigator && location.protocol!=='file:'){
-window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+window.addEventListener('load',()=>{
+navigator.serviceWorker.register('./sw.js').catch(()=>{});
+});
 }
 
 render();
