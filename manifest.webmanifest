@@ -1,0 +1,19 @@
+{
+  "name": "Хомяк — дневник питания",
+  "short_name": "Хомяк",
+  "description": "Уютный дневник калорий и БЖУ",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f7eee7",
+  "theme_color": "#f7eee7",
+  "lang": "ru",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
