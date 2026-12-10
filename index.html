@@ -49,8 +49,11 @@ button{cursor:pointer}
 input,select{width:100%;border:1px solid var(--line);border-radius:12px;background:white;padding:11px;color:var(--ink);font:inherit;margin:5px 0 11px}
 label{font-size:12px;color:var(--muted);font-weight:650}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.product{padding:12px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:8px}
+.product{padding:12px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:8px}
 .product:last-child{border:0}
+.product-info{min-width:0;flex:1}
+.product-actions{display:flex;align-items:center;gap:8px}
+.product-add{width:34px;height:34px;border:0;border-radius:11px;background:#f1e5de;color:var(--rose);font-size:22px;font-weight:700;line-height:1;flex-shrink:0}
 .hidden{display:none!important}
 .date{border:0;background:transparent;font:inherit;font-weight:750;color:var(--ink);width:auto;padding:3px}
 .modal{position:fixed;inset:0;background:#34251f77;display:flex;align-items:flex-end;justify-content:center;padding:12px;z-index:5}
@@ -147,10 +150,16 @@ footer button.active{color:var(--rose)}
 <h2 id="modalTitle">Добавить продукт</h2>
 <button class="ghost" id="close">✕</button>
 </div>
+
+<label>Поиск продукта</label>
+<input id="pickSearch" type="search" placeholder="🔎 Начни вводить название…">
+
 <label>Продукт</label>
 <select id="pick"></select>
+
 <label>Количество, г</label>
 <input id="grams" type="number" min="1" value="100">
+
 <label>Приём пищи</label>
 <select id="mealPick">
 <option>Завтрак</option>
@@ -158,6 +167,7 @@ footer button.active{color:var(--rose)}
 <option>Ужин</option>
 <option>Перекус</option>
 </select>
+
 <div class="card small" id="calc">100 г · 0 ккал · Б 0 / Ж 0 / У 0</div>
 <button class="add" style="width:100%" id="saveFood">Добавить в дневник</button>
 </div>
@@ -349,21 +359,32 @@ $('day').value=selectedDate;
 save();
 }
 
+/* База продуктов с поиском и кнопками добавления */
 function renderProducts(){
-let q=$('search').value.toLowerCase();
+let q=$('search').value.toLowerCase().trim();
+
 $('productList').innerHTML=state.products.map((p,i)=>({...p,i}))
 .filter(p=>p.name.toLowerCase().includes(q))
 .map(p=>`
 <div class="product">
-<div><b>${p.name}</b>
+<div class="product-info">
+<b>${p.name}</b>
 <div class="small muted">Б ${p.p} · Ж ${p.f} · У ${p.c} на 100 г</div>
 </div>
+<div class="product-actions">
 <b>${p.k} ккал</b>
+<button class="product-add" onclick="openAdd('',${p.i})" aria-label="Добавить ${p.name}">+</button>
+</div>
 </div>`).join('');
+
+if(!state.products.some(p=>p.name.toLowerCase().includes(q))){
+$('productList').innerHTML='<p class="muted small">Ничего не найдено. Попробуй другое название.</p>';
+}
 }
 
 function renderHistory(){
 let days=Object.keys(state.entries).sort().reverse();
+
 $('historyList').innerHTML=days.length?days.map(d=>{
 let total=state.entries[d].reduce((a,e)=>a+state.products[e.pi].k*e.g/100,0);
 return `
@@ -385,32 +406,90 @@ state.entries[selectedDate]=entries().filter(e=>e.id!==id);
 render();
 }
 
-function openAdd(meal){
-let pick=$('pick');
-pick.innerHTML=state.products.map((p,i)=>`<option value="${i}">${p.name} · ${p.k} ккал</option>`).join('');
+/* Заполнение списка продуктов с учётом поиска */
+function filterPick(){
+let q=$('pickSearch').value.toLowerCase().trim();
+let previous=$('pick').value;
+
+let matches=state.products.map((p,i)=>({...p,i}))
+.filter(p=>p.name.toLowerCase().includes(q));
+
+$('pick').innerHTML='';
+
+if(!matches.length){
+$('pick').innerHTML='<option value="">Ничего не найдено</option>';
+calc();
+return;
+}
+
+matches.forEach(p=>{
+let option=document.createElement('option');
+option.value=p.i;
+option.textContent=`${p.name} · ${p.k} ккал`;
+$('pick').appendChild(option);
+});
+
+if(matches.some(p=>String(p.i)===previous)){
+$('pick').value=previous;
+}else{
+$('pick').value=String(matches[0].i);
+}
+
+calc();
+}
+
+/* Открытие окна добавления */
+function openAdd(meal,productIndex){
+$('pickSearch').value='';
 
 if(meal){
 $('mealPick').value=meal;
+}else{
+$('mealPick').value='Завтрак';
 }
 
+filterPick();
+
+if(productIndex!==undefined && productIndex!==null){
+$('pick').value=String(productIndex);
+$('pickSearch').value=state.products[productIndex]?.name||'';
+filterPick();
+$('pick').value=String(productIndex);
+}
+
+$('grams').value=100;
 $('modal').classList.remove('hidden');
 calc();
 }
 
 function calc(){
-let p=state.products[+$('pick').value]||state.products[0];
+let pi=+$('pick').value;
+let p=state.products[pi];
+
+if(!p){
+$('calc').textContent='Выбери продукт из списка';
+return;
+}
+
 let m=(+$('grams').value||0)/100;
+
 $('calc').textContent=`${$('grams').value||0} г · ${Math.round(p.k*m)} ккал · Б ${num(p.p*m)} / Ж ${num(p.f*m)} / У ${num(p.c*m)}`;
 }
 
 $('openAdd').onclick=()=>openAdd();
 $('close').onclick=()=>$('modal').classList.add('hidden');
+
+$('pickSearch').oninput=filterPick;
 $('pick').onchange=calc;
 $('grams').oninput=calc;
 
 $('saveFood').onclick=()=>{
 let pi=+$('pick').value;
 let g=+$('grams').value;
+
+if(!state.products[pi]){
+return showToast('Сначала выбери продукт');
+}
 
 if(!g||g<1)return showToast('Укажи вес больше 0 г');
 
@@ -477,9 +556,11 @@ $('search').oninput=renderProducts;
 
 document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{
 currentTab=b.dataset.tab;
+
 ['diary','products','history'].forEach(id=>{
 $(id).classList.toggle('hidden',id!==currentTab);
 });
+
 document.querySelectorAll('[data-tab]').forEach(x=>{
 x.classList.toggle('active',x.dataset.tab===currentTab);
 });
