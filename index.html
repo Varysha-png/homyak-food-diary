@@ -3,67 +3,355 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#f4e7dd">
+<meta name="theme-color" content="#f8dce8">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <title>Хомяк — дневник питания</title>
 
 <style>
-:root{--bg:#f4e7dd;--paper:#fff9f1;--ink:#463832;--muted:#8f7b71;--pink:#e8bdb8;--rose:#c47b7d;--sage:#d1dfc7;--line:#e8d7ca;--gold:#e8cd91}
+:root{
+--bg:#f8dce8;
+--paper:#fffaf4;
+--ink:#513b3d;
+--muted:#987c82;
+--pink:#f5b5c5;
+--rose:#df829c;
+--sage:#d1dfc7;
+--line:#f0d2d9;
+--gold:#f3ce91;
+}
+
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px system-ui,-apple-system,Segoe UI,sans-serif}
-.app{max-width:760px;margin:auto;min-height:100vh;padding:18px 15px 90px}
-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
-.brand{font-weight:850;font-size:25px;letter-spacing:-.7px}
-.header-hamster{width:44px;height:44px;object-fit:cover;border-radius:50%;border:2px solid var(--pink);background:var(--paper)}
-.hamster{background:var(--paper);border:1px solid var(--line);border-radius:24px;padding:14px;display:flex;gap:14px;align-items:center;margin-bottom:14px}
-.hamster img{width:88px;height:88px;object-fit:cover;border-radius:20px;background:#eaded1}
+
+body{
+margin:0;
+background-color:var(--bg);
+background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240' viewBox='0 0 240 240'%3E%3Crect width='240' height='240' fill='%23f8dce8'/%3E%3Cg opacity='.95'%3E%3Cg transform='translate(30 28) rotate(-12)'%3E%3Cpath d='M4 23 Q2 5 20 4 H47 Q65 6 62 25 L58 42 H9Z' fill='%23f6b2a7' stroke='%23d98283' stroke-width='2'/%3E%3Cpath d='M7 17 Q18 6 28 14 Q42 3 60 17 L58 25 H8Z' fill='%23fff1df'/%3E%3Ccircle cx='23' cy='14' r='2' fill='%23e99a9c'/%3E%3Ccircle cx='43' cy='12' r='2' fill='%23e99a9c'/%3E%3C/g%3E%3Cg transform='translate(148 30) rotate(13)'%3E%3Ccircle cx='22' cy='22' r='22' fill='%23d88a55'/%3E%3Ccircle cx='22' cy='22' r='9' fill='%23f8dce8'/%3E%3Cpath d='M3 16 Q18 0 39 9 Q48 16 42 23 Q27 14 8 26Z' fill='%23f5a2b3'/%3E%3C/g%3E%3Cg transform='translate(79 132) rotate(8)'%3E%3Crect x='0' y='12' width='58' height='29' rx='14' fill='%23f2a4b4' stroke='%23d98293' stroke-width='2'/%3E%3Cpath d='M2 25 Q28 32 56 24' fill='none' stroke='%23fff0df' stroke-width='5'/%3E%3Crect x='0' y='8' width='58' height='13' rx='7' fill='%23ffe8db' stroke='%23d98293' stroke-width='2'/%3E%3C/g%3E%3Cg transform='translate(174 145)'%3E%3Cpath d='M7 19 L48 19 L42 54 Q27 63 13 54Z' fill='%23d99562' stroke='%23b97650' stroke-width='2'/%3E%3Cpath d='M4 20 Q0 6 14 9 Q16 -2 29 5 Q42 -2 46 12 Q56 12 51 21Z' fill='%23fff1df' stroke='%23e9a1a0' stroke-width='2'/%3E%3Ccircle cx='27' cy='5' r='5' fill='%23ef8e91'/%3E%3C/g%3E%3Cg fill='%23e99aa5'%3E%3Cpath d='M30 112 C18 99 4 111 30 130 C56 111 42 99 30 112Z'/%3E%3Cpath d='M208 83 C196 70 182 82 208 101 C234 82 220 70 208 83Z'/%3E%3C/g%3E%3Cg fill='%23fff0df'%3E%3Cpath d='M116 47 l4 9 9 4 -9 4 -4 9 -4 -9 -9 -4 9 -4Z'/%3E%3Cpath d='M54 190 l4 9 9 4 -9 4 -4 9 -4 -9 -9 -4 9 -4Z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+background-repeat:repeat;
+color:var(--ink);
+font:15px system-ui,-apple-system,Segoe UI,sans-serif;
+}
+
+.app{
+max-width:760px;
+margin:auto;
+min-height:100vh;
+padding:18px 15px 90px;
+}
+
+header{
+display:flex;
+align-items:center;
+justify-content:space-between;
+margin-bottom:16px;
+}
+
+.brand{
+font-weight:850;
+font-size:25px;
+letter-spacing:-.7px;
+color:#bd6d83;
+}
+
+.header-hamster{
+width:44px;
+height:44px;
+object-fit:cover;
+border-radius:50%;
+border:2px solid var(--pink);
+background:var(--paper);
+}
+
+.hamster{
+background:var(--paper);
+border:2px solid #f2cbd5;
+border-radius:24px;
+padding:14px;
+display:flex;
+gap:14px;
+align-items:center;
+margin-bottom:14px;
+box-shadow:0 4px 12px #a95f7110;
+}
+
+.hamster img{
+width:88px;
+height:88px;
+object-fit:cover;
+border-radius:20px;
+background:#f8e4e6;
+}
+
 .hamster strong{font-size:17px}
 .hamster p{margin:4px 0 0;color:var(--muted);font-size:13px}
-.card{background:var(--paper);border:1px solid var(--line);border-radius:21px;padding:16px;margin:12px 0}
-.row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+
+.card{
+background:var(--paper);
+border:1px solid var(--line);
+border-radius:21px;
+padding:16px;
+margin:12px 0;
+box-shadow:0 4px 14px #a95f710c;
+}
+
+.row{
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:10px;
+}
+
 .muted{color:var(--muted)}
 .small{font-size:12px}
-.cal{font-size:32px;font-weight:850;letter-spacing:-1px}
-.progress{height:9px;border-radius:20px;background:#eee4dc;overflow:hidden;margin:9px 0 13px}
-.progress i{display:block;height:100%;background:var(--rose);border-radius:20px;width:0}
-.macros{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.macro{background:#f8eee8;border-radius:14px;padding:10px}
-.macro:nth-child(2){background:#edf1e8}
-.macro:nth-child(3){background:#f5efdf}
+
+.cal{
+font-size:32px;
+font-weight:850;
+letter-spacing:-1px;
+color:#c66f89;
+}
+
+.progress{
+height:10px;
+border-radius:20px;
+background:#f3e1e6;
+overflow:hidden;
+margin:9px 0 13px;
+}
+
+.progress i{
+display:block;
+height:100%;
+background:#e58aa2;
+border-radius:20px;
+width:0;
+}
+
+.macros{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:8px;
+}
+
+.macro{
+background:#fce8ed;
+border-radius:14px;
+padding:10px;
+}
+
+.macro:nth-child(2){background:#f9eee2}
+.macro:nth-child(3){background:#f8edda}
+
 .macro b{display:block;font-size:17px}
 .macro span{font-size:11px;color:var(--muted)}
-nav{display:flex;gap:7px;margin:15px 0}
-nav button,.pill{border:0;border-radius:14px;padding:10px 14px;background:#eaded5;color:var(--ink);font-weight:700}
-nav button.active{background:var(--rose);color:white}
-.meal{padding:13px 0;border-bottom:1px solid var(--line)}
+
+nav{
+display:flex;
+gap:7px;
+margin:15px 0;
+}
+
+nav button,.pill{
+border:0;
+border-radius:14px;
+padding:10px 14px;
+background:#f4dce4;
+color:var(--ink);
+font-weight:700;
+}
+
+nav button.active{
+background:var(--rose);
+color:white;
+}
+
+.meal{
+padding:13px 0;
+border-bottom:1px solid var(--line);
+}
+
 .meal:last-child{border:0}
+
 .meal h3{margin:0;font-size:15px}
-.meal-title{display:flex;align-items:center;gap:9px}
-.meal-add{width:32px;height:32px;border:0;border-radius:11px;background:#f1e5de;color:var(--rose);font-size:22px;font-weight:700;line-height:1;display:flex;align-items:center;justify-content:center;padding:0}
-.food{display:flex;justify-content:space-between;gap:10px;padding:9px 0;font-size:13px}
-.food small{display:block;color:var(--muted);margin-top:2px}
+
+.meal-title{
+display:flex;
+align-items:center;
+gap:9px;
+}
+
+.meal-add{
+width:32px;
+height:32px;
+border:0;
+border-radius:11px;
+background:#f9e3e9;
+color:var(--rose);
+font-size:22px;
+font-weight:700;
+line-height:1;
+display:flex;
+align-items:center;
+justify-content:center;
+padding:0;
+}
+
+.food{
+display:flex;
+justify-content:space-between;
+gap:10px;
+padding:9px 0;
+font-size:13px;
+}
+
+.food small{
+display:block;
+color:var(--muted);
+margin-top:2px;
+}
+
 button{cursor:pointer}
-.add{background:var(--rose);color:white;border:0;border-radius:14px;padding:11px 15px;font-weight:750}
-.ghost{background:#f1e5de;color:var(--ink);border:0;border-radius:12px;padding:9px 12px}
-input,select{width:100%;border:1px solid var(--line);border-radius:12px;background:white;padding:11px;color:var(--ink);font:inherit;margin:5px 0 11px}
-label{font-size:12px;color:var(--muted);font-weight:650}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.product{padding:12px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:8px}
+
+.add{
+background:var(--rose);
+color:white;
+border:0;
+border-radius:14px;
+padding:11px 15px;
+font-weight:750;
+}
+
+.ghost{
+background:#f7e5e9;
+color:var(--ink);
+border:0;
+border-radius:12px;
+padding:9px 12px;
+}
+
+input,select{
+width:100%;
+border:1px solid var(--line);
+border-radius:12px;
+background:white;
+padding:11px;
+color:var(--ink);
+font:inherit;
+margin:5px 0 11px;
+}
+
+label{
+font-size:12px;
+color:var(--muted);
+font-weight:650;
+}
+
+.grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:10px;
+}
+
+.product{
+padding:12px 0;
+border-bottom:1px solid var(--line);
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:8px;
+}
+
 .product:last-child{border:0}
 .product-info{min-width:0;flex:1}
 .product-actions{display:flex;align-items:center;gap:8px}
-.product-add{width:34px;height:34px;border:0;border-radius:11px;background:#f1e5de;color:var(--rose);font-size:22px;font-weight:700;line-height:1;flex-shrink:0}
+
+.product-add{
+width:34px;
+height:34px;
+border:0;
+border-radius:11px;
+background:#f9e3e9;
+color:var(--rose);
+font-size:22px;
+font-weight:700;
+line-height:1;
+flex-shrink:0;
+}
+
 .hidden{display:none!important}
-.date{border:0;background:transparent;font:inherit;font-weight:750;color:var(--ink);width:auto;padding:3px}
-.modal{position:fixed;inset:0;background:#34251f77;display:flex;align-items:flex-end;justify-content:center;padding:12px;z-index:5}
-.sheet{background:var(--paper);border-radius:24px 24px 18px 18px;padding:20px;width:min(100%,520px);max-height:90vh;overflow:auto}
+
+.date{
+border:0;
+background:transparent;
+font:inherit;
+font-weight:750;
+color:var(--ink);
+width:auto;
+padding:3px;
+}
+
+.modal{
+position:fixed;
+inset:0;
+background:#34251f77;
+display:flex;
+align-items:flex-end;
+justify-content:center;
+padding:12px;
+z-index:5;
+}
+
+.sheet{
+background:var(--paper);
+border-radius:24px 24px 18px 18px;
+padding:20px;
+width:min(100%,520px);
+max-height:90vh;
+overflow:auto;
+}
+
 .sheet h2{margin:0 0 14px}
-.toast{position:fixed;bottom:80px;left:50%;transform:translateX(-50%);background:#473b35;color:white;padding:10px 16px;border-radius:20px;display:none}
-footer{position:fixed;bottom:0;left:0;right:0;background:#fffaf5ee;border-top:1px solid var(--line);display:flex;justify-content:center;gap:10px;padding:10px;backdrop-filter:blur(8px)}
-footer button{border:0;background:transparent;padding:7px 15px;color:var(--muted);font-weight:700}
+
+.toast{
+position:fixed;
+bottom:80px;
+left:50%;
+transform:translateX(-50%);
+background:#bd6d83;
+color:white;
+padding:10px 16px;
+border-radius:20px;
+display:none;
+}
+
+footer{
+position:fixed;
+bottom:0;
+left:0;
+right:0;
+background:#fffaf4f2;
+border-top:1px solid var(--line);
+display:flex;
+justify-content:center;
+gap:10px;
+padding:10px;
+backdrop-filter:blur(8px);
+}
+
+footer button{
+border:0;
+background:transparent;
+padding:7px 15px;
+color:var(--muted);
+font-weight:700;
+}
+
 footer button.active{color:var(--rose)}
-@media(min-width:600px){.modal{align-items:center}.app{padding-top:28px}}
+
+@media(min-width:600px){
+.modal{align-items:center}
+.app{padding-top:28px}
+}
 </style>
 </head>
 
@@ -75,538 +363,4 @@ footer button.active{color:var(--rose)}
 <img class="header-hamster" alt="Хомяк" src="https://images.unsplash.com/photo-1425082661705-1834bfd09dca?w=120&h=120&fit=crop">
 </header>
 
-<section class="hamster">
-<img id="hamsterImage" alt="Хомяк" src="https://avatars.mds.yandex.net/i?id=6c9dfd619cc9ae587f482d175bc45144_l-13273715-images-thumbs&n=13">
-<div>
-<strong id="hamsterMood">Хомяк голоден!!! 😡</strong>
-<p id="hamsterText">Пора покормить этого проглота!</p>
-</div>
-</section>
-
-<section class="card">
-<div class="row">
-<div>
-<div class="muted small">СЕГОДНЯ · <input id="day" class="date" type="date"></div>
-<div><span class="cal" id="kcal">0</span><span class="muted"> / <span id="goalKcal">1900</span> ккал</span></div>
-</div>
-<button class="ghost" id="goalBtn">Цели ⚙</button>
-</div>
-<div class="progress"><i id="bar"></i></div>
-<div class="macros">
-<div class="macro"><b id="pval">0 / 100 г</b><span>БЕЛКИ</span></div>
-<div class="macro"><b id="fval">0 / 65 г</b><span>ЖИРЫ</span></div>
-<div class="macro"><b id="cval">0 / 230 г</b><span>УГЛЕВОДЫ</span></div>
-</div>
-</section>
-
-<nav>
-<button class="active" data-tab="diary">Дневник</button>
-<button data-tab="products">Продукты</button>
-<button data-tab="history">История</button>
-</nav>
-
-<section id="diary">
-<div class="row">
-<h2>Что сегодня ели?</h2>
-<button class="add" id="openAdd">＋ Добавить</button>
-</div>
-<div class="card" id="meals"></div>
-</section>
-
-<section id="products" class="hidden">
-<div class="row">
-<h2>База продуктов</h2>
-<button class="add" id="newProduct">＋ Свой продукт</button>
-</div>
-<input id="search" placeholder="🔎 Найти продукт…">
-<div class="card" id="productList"></div>
-</section>
-
-<section id="history" class="hidden">
-<h2>История питания</h2>
-<div class="card">
-<div class="row"><b>Резервная копия</b><span class="small muted">Твои записи и продукты</span></div>
-<p class="small muted">Сохрани копию, чтобы не потерять дневник при смене телефона или очистке браузера.</p>
-<div class="row" style="flex-wrap:wrap">
-<button class="ghost" id="exportData">Скачать копию</button>
-<button class="ghost" id="importData">Восстановить копию</button>
-<input id="importFile" type="file" accept="application/json" class="hidden">
-</div>
-</div>
-<div class="card" id="historyList"></div>
-</section>
-
-</main>
-
-<footer>
-<button class="active" data-tab="diary">🥣 Дневник</button>
-<button data-tab="products">🍎 Продукты</button>
-<button data-tab="history">📅 История</button>
-</footer>
-
-<div class="modal hidden" id="modal">
-<div class="sheet">
-<div class="row">
-<h2 id="modalTitle">Добавить продукт</h2>
-<button class="ghost" id="close">✕</button>
-</div>
-
-<label>Поиск продукта</label>
-<input id="pickSearch" type="search" placeholder="🔎 Начни вводить название…">
-
-<label>Продукт</label>
-<select id="pick"></select>
-
-<label>Количество, г</label>
-<input id="grams" type="number" min="1" value="100">
-
-<label>Приём пищи</label>
-<select id="mealPick">
-<option>Завтрак</option>
-<option>Обед</option>
-<option>Ужин</option>
-<option>Перекус</option>
-</select>
-
-<div class="card small" id="calc">100 г · 0 ккал · Б 0 / Ж 0 / У 0</div>
-<button class="add" style="width:100%" id="saveFood">Добавить в дневник</button>
-</div>
-</div>
-
-<div class="modal hidden" id="formModal">
-<div class="sheet">
-<div class="row">
-<h2>Новый продукт</h2>
-<button class="ghost" id="closeForm">✕</button>
-</div>
-<label>Название</label>
-<input id="pn" placeholder="Например, творог 5%">
-<label>Калории на 100 г</label>
-<input id="pk" type="number" min="0">
-<div class="grid">
-<div><label>Белки, г</label><input id="pp" type="number" min="0" step=".1"></div>
-<div><label>Жиры, г</label><input id="pf" type="number" min="0" step=".1"></div>
-</div>
-<label>Углеводы, г</label>
-<input id="pc" type="number" min="0" step=".1">
-<button class="add" id="saveProduct" style="width:100%">Сохранить продукт</button>
-</div>
-</div>
-
-<div class="modal hidden" id="goalModal">
-<div class="sheet">
-<div class="row">
-<h2>Дневные цели</h2>
-<button class="ghost" id="closeGoal">✕</button>
-</div>
-<label>Калории</label>
-<input id="gk" type="number">
-<div class="grid">
-<div><label>Белки, г</label><input id="gp" type="number"></div>
-<div><label>Жиры, г</label><input id="gf" type="number"></div>
-</div>
-<label>Углеводы, г</label>
-<input id="gc" type="number">
-<button class="add" id="saveGoal" style="width:100%">Сохранить цели</button>
-</div>
-</div>
-
-<div class="toast" id="toast"></div>
-
-<script>
-const defaults=[
-['Гречка сухая',343,13.3,3.4,71.5],
-['Гречка варёная',110,4.2,1.1,21.3],
-['Рис сухой',360,7,.7,79],
-['Рис варёный',130,2.7,.3,28],
-['Овсянка сухая',366,12.3,6.1,61.8],
-['Овсяная каша на воде',71,2.5,1.5,12],
-['Перловка сухая',352,9.3,1.1,73.7],
-['Перловка варёная',123,2.3,.4,28.2],
-['Пшено сухое',378,11,3.9,69.3],
-['Пшено варёное',119,3.5,1.3,23.7],
-['Булгур сухой',342,12.3,1.3,63.4],
-['Булгур варёный',83,3.1,.2,18.6],
-['Кускус сухой',376,12.8,.6,77.4],
-['Кускус готовый',112,3.8,.2,23.2],
-['Манка сухая',333,10.3,1,70.6],
-['Манная каша на воде',80,2.5,.2,16.8],
-['Кукурузная крупа сухая',328,8.3,1.2,71],
-['Кукурузная каша на воде',86,2.1,.4,18.5],
-['Чечевица сухая',352,24.6,1.1,63.4],
-['Чечевица варёная',116,9,.4,20.1],
-['Горох сухой',298,20.5,2,49.5],
-['Горох варёный',118,8.3,.4,21.1],
-['Куриная грудка',165,31,3.6,0],
-['Яйцо куриное',157,12.7,10.9,.7],
-['Творог 5%',121,17,5,1.8],
-['Банан',89,1.1,.3,22.8],
-['Яблоко',52,.3,.2,13.8],
-['Картофель варёный',82,2,0,17],
-['Макароны варёные',157,5.8,.9,30.9],
-['Огурец',15,.7,.1,3.6],
-['Помидор',18,.9,.2,3.9],
-['Молоко 2.5%',52,2.8,2.5,4.7],
-['Масло сливочное',748,.5,82,.8],
-['Оливковое масло',884,0,100,0],
-['Миндаль',579,21.2,49.9,21.6],
-['Хлеб цельнозерновой',247,13,4.2,41]
-].map(x=>({name:x[0],k:x[1],p:x[2],f:x[3],c:x[4]}));
-
-const key='homyak_v1';
-let state=JSON.parse(localStorage.getItem(key)||'null')||{products:defaults,entries:{},goals:{k:1900,p:100,f:65,c:230}};
-let selectedDate=new Date().toISOString().slice(0,10);
-let currentTab='diary';
-
-const $=id=>document.getElementById(id);
-const save=()=>localStorage.setItem(key,JSON.stringify(state));
-const num=n=>Math.round(n*10)/10;
-
-function entries(){
-return state.entries[selectedDate]||[];
-}
-
-function totals(){
-return entries().reduce((a,e)=>{
-let x=state.products[e.pi],m=e.g/100;
-a.k+=x.k*m;
-a.p+=x.p*m;
-a.f+=x.f*m;
-a.c+=x.c*m;
-return a;
-},{k:0,p:0,f:0,c:0});
-}
-
-function render(){
-let t=totals(),g=state.goals;
-
-$('kcal').textContent=Math.round(t.k);
-$('goalKcal').textContent=g.k;
-$('pval').textContent=`${num(t.p)} / ${g.p} г`;
-$('fval').textContent=`${num(t.f)} / ${g.f} г`;
-$('cval').textContent=`${num(t.c)} / ${g.c} г`;
-$('bar').style.width=Math.min(100,t.k/g.k*100)+'%';
-
-/* Переключение хомяков по калориям */
-let mood;
-
-if(t.k<500){
-mood={
-image:'https://avatars.mds.yandex.net/i?id=6c9dfd619cc9ae587f482d175bc45144_l-13273715-images-thumbs&n=13',
-title:'Хомяк голоден!!! 😡',
-text:'Пора покормить этого проглота!'
-};
-}
-else if(t.k<1000){
-mood={
-image:'https://i.pinimg.com/736x/6a/6f/19/6a6f19c8ec1b6a67823e7a987f8971b7.jpg',
-title:'Хомяк кушает 🥺',
-text:'Ням-ням, вкусно!'
-};
-}
-else if(t.k<1500){
-mood={
-image:'https://cdnn1.img-sputnik-georgia.com/img/07ea/04/0e/298103667_0:0:1281:720_2072x0_60_0_0_9ba2dfa552cab79d913cec63e5167fab.jpg',
-title:'Хомяк питается 🤗',
-text:'Уже подкрепился, но ещё есть место!'
-};
-}
-else{
-mood={
-image:'https://i.pinimg.com/736x/68/e2/0a/68e20acfc85516d2863f1b50d5b4fa4f.jpg',
-title:'Хомяк сыт 🤩',
-text:'Счастливый сытый хомяк!'
-};
-}
-
-$('hamsterImage').src=mood.image;
-$('hamsterImage').alt=mood.title;
-$('hamsterMood').textContent=mood.title;
-$('hamsterText').textContent=mood.text;
-
-/* Приёмы пищи с отдельными кнопками добавления */
-$('meals').innerHTML=['Завтрак','Обед','Ужин','Перекус'].map(meal=>{
-let es=entries().filter(e=>e.meal===meal);
-let kcal=es.reduce((s,e)=>s+state.products[e.pi].k*e.g/100,0);
-
-return `
-<div class="meal">
-<div class="row">
-<div class="meal-title">
-<h3>${meal}</h3>
-<button class="meal-add" onclick="openAdd('${meal}')" aria-label="Добавить в ${meal}">+</button>
-</div>
-<span class="small muted">${Math.round(kcal)} ккал</span>
-</div>
-${es.map(e=>{
-let p=state.products[e.pi];
-return `
-<div class="food">
-<div>${p.name}
-<small>${e.g} г · Б ${num(p.p*e.g/100)} · Ж ${num(p.f*e.g/100)} · У ${num(p.c*e.g/100)}</small>
-</div>
-<div>${Math.round(p.k*e.g/100)} ккал
-<button class="ghost" onclick="removeEntry('${e.id}')">×</button>
-</div>
-</div>`;
-}).join('')||'<div class="small muted" style="padding:8px 0">Пока пусто</div>'}
-</div>`;
-}).join('');
-
-renderProducts();
-renderHistory();
-$('day').value=selectedDate;
-save();
-}
-
-/* База продуктов с поиском и кнопками добавления */
-function renderProducts(){
-let q=$('search').value.toLowerCase().trim();
-
-$('productList').innerHTML=state.products.map((p,i)=>({...p,i}))
-.filter(p=>p.name.toLowerCase().includes(q))
-.map(p=>`
-<div class="product">
-<div class="product-info">
-<b>${p.name}</b>
-<div class="small muted">Б ${p.p} · Ж ${p.f} · У ${p.c} на 100 г</div>
-</div>
-<div class="product-actions">
-<b>${p.k} ккал</b>
-<button class="product-add" onclick="openAdd('',${p.i})" aria-label="Добавить ${p.name}">+</button>
-</div>
-</div>`).join('');
-
-if(!state.products.some(p=>p.name.toLowerCase().includes(q))){
-$('productList').innerHTML='<p class="muted small">Ничего не найдено. Попробуй другое название.</p>';
-}
-}
-
-function renderHistory(){
-let days=Object.keys(state.entries).sort().reverse();
-
-$('historyList').innerHTML=days.length?days.map(d=>{
-let total=state.entries[d].reduce((a,e)=>a+state.products[e.pi].k*e.g/100,0);
-return `
-<div class="product">
-<b>${new Date(d+'T12:00:00').toLocaleDateString('ru-RU',{day:'numeric',month:'long',year:'numeric'})}</b>
-<span>${Math.round(total)} ккал</span>
-</div>`;
-}).join(''):'<p class="muted">Здесь появятся дни, в которые ты добавишь еду.</p>';
-}
-
-function showToast(s){
-$('toast').textContent=s;
-$('toast').style.display='block';
-setTimeout(()=>$('toast').style.display='none',1900);
-}
-
-function removeEntry(id){
-state.entries[selectedDate]=entries().filter(e=>e.id!==id);
-render();
-}
-
-/* Заполнение списка продуктов с учётом поиска */
-function filterPick(){
-let q=$('pickSearch').value.toLowerCase().trim();
-let previous=$('pick').value;
-
-let matches=state.products.map((p,i)=>({...p,i}))
-.filter(p=>p.name.toLowerCase().includes(q));
-
-$('pick').innerHTML='';
-
-if(!matches.length){
-$('pick').innerHTML='<option value="">Ничего не найдено</option>';
-calc();
-return;
-}
-
-matches.forEach(p=>{
-let option=document.createElement('option');
-option.value=p.i;
-option.textContent=`${p.name} · ${p.k} ккал`;
-$('pick').appendChild(option);
-});
-
-if(matches.some(p=>String(p.i)===previous)){
-$('pick').value=previous;
-}else{
-$('pick').value=String(matches[0].i);
-}
-
-calc();
-}
-
-/* Открытие окна добавления */
-function openAdd(meal,productIndex){
-$('pickSearch').value='';
-
-if(meal){
-$('mealPick').value=meal;
-}else{
-$('mealPick').value='Завтрак';
-}
-
-filterPick();
-
-if(productIndex!==undefined && productIndex!==null){
-$('pick').value=String(productIndex);
-$('pickSearch').value=state.products[productIndex]?.name||'';
-filterPick();
-$('pick').value=String(productIndex);
-}
-
-$('grams').value=100;
-$('modal').classList.remove('hidden');
-calc();
-}
-
-function calc(){
-let pi=+$('pick').value;
-let p=state.products[pi];
-
-if(!p){
-$('calc').textContent='Выбери продукт из списка';
-return;
-}
-
-let m=(+$('grams').value||0)/100;
-
-$('calc').textContent=`${$('grams').value||0} г · ${Math.round(p.k*m)} ккал · Б ${num(p.p*m)} / Ж ${num(p.f*m)} / У ${num(p.c*m)}`;
-}
-
-$('openAdd').onclick=()=>openAdd();
-$('close').onclick=()=>$('modal').classList.add('hidden');
-
-$('pickSearch').oninput=filterPick;
-$('pick').onchange=calc;
-$('grams').oninput=calc;
-
-$('saveFood').onclick=()=>{
-let pi=+$('pick').value;
-let g=+$('grams').value;
-
-if(!state.products[pi]){
-return showToast('Сначала выбери продукт');
-}
-
-if(!g||g<1)return showToast('Укажи вес больше 0 г');
-
-(state.entries[selectedDate]??=[]).push({
-id:Date.now().toString(),
-pi,
-g,
-meal:$('mealPick').value
-});
-
-$('modal').classList.add('hidden');
-render();
-showToast('Добавлено в дневник 💗');
-};
-
-$('newProduct').onclick=()=>$('formModal').classList.remove('hidden');
-$('closeForm').onclick=()=>$('formModal').classList.add('hidden');
-
-$('saveProduct').onclick=()=>{
-let name=$('pn').value.trim();
-let k=+$('pk').value;
-let p=+$('pp').value;
-let f=+$('pf').value;
-let c=+$('pc').value;
-
-if(!name||!$('pk').value||!$('pp').value||!$('pf').value||!$('pc').value){
-return showToast('Заполни все поля');
-}
-
-state.products.push({name,k,p,f,c});
-$('formModal').classList.add('hidden');
-['pn','pk','pp','pf','pc'].forEach(id=>$(id).value='');
-render();
-showToast('Продукт сохранён 🐹');
-};
-
-$('goalBtn').onclick=()=>{
-$('gk').value=state.goals.k;
-$('gp').value=state.goals.p;
-$('gf').value=state.goals.f;
-$('gc').value=state.goals.c;
-$('goalModal').classList.remove('hidden');
-};
-
-$('closeGoal').onclick=()=>$('goalModal').classList.add('hidden');
-
-$('saveGoal').onclick=()=>{
-state.goals={
-k:+$('gk').value||1900,
-p:+$('gp').value||100,
-f:+$('gf').value||65,
-c:+$('gc').value||230
-};
-$('goalModal').classList.add('hidden');
-render();
-};
-
-$('day').onchange=e=>{
-selectedDate=e.target.value||new Date().toISOString().slice(0,10);
-render();
-};
-
-$('search').oninput=renderProducts;
-
-document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{
-currentTab=b.dataset.tab;
-
-['diary','products','history'].forEach(id=>{
-$(id).classList.toggle('hidden',id!==currentTab);
-});
-
-document.querySelectorAll('[data-tab]').forEach(x=>{
-x.classList.toggle('active',x.dataset.tab===currentTab);
-});
-});
-
-$('exportData').onclick=()=>{
-const blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'});
-const a=document.createElement('a');
-a.href=URL.createObjectURL(blob);
-a.download='homyak-backup-'+selectedDate+'.json';
-a.click();
-URL.revokeObjectURL(a.href);
-showToast('Копия сохранена 💗');
-};
-
-$('importData').onclick=()=>$('importFile').click();
-
-$('importFile').onchange=async e=>{
-const file=e.target.files[0];
-if(!file)return;
-
-try{
-const incoming=JSON.parse(await file.text());
-
-if(!incoming.products||!incoming.entries||!incoming.goals){
-throw new Error('bad backup');
-}
-
-state=incoming;
-render();
-showToast('Дневник восстановлен 🐹');
-
-}catch(err){
-showToast('Не удалось прочитать копию');
-}
-
-e.target.value='';
-};
-
-if('serviceWorker' in navigator && location.protocol!=='file:'){
-window.addEventListener('load',()=>{
-navigator.serviceWorker.register('./sw.js').catch(()=>{});
-});
-}
-
-render();
-</script>
-</body>
-</html>
+<section
