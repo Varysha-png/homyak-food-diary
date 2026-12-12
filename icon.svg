@@ -1,36 +1,107 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <rect width="512" height="512" rx="110" fill="#FFF2DF"/>
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1">
+      <stop stop-color="#f9dce8"/>
+      <stop offset="1" stop-color="#eeb8cc"/>
+    </linearGradient>
+    <linearGradient id="fur" x2=".8" y2="1">
+      <stop stop-color="#ffc477"/>
+      <stop offset="1" stop-color="#e98c42"/>
+    </linearGradient>
+    <linearGradient id="cream" x2="0" y2="1">
+      <stop stop-color="#fff5df"/>
+      <stop offset="1" stop-color="#f5dfbd"/>
+    </linearGradient>
+    <linearGradient id="berry" x2="0" y2="1">
+      <stop stop-color="#e95c83"/>
+      <stop offset="1" stop-color="#a83258"/>
+    </linearGradient>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="9"/>
+    </filter>
+  </defs>
+
+  <!-- Фон -->
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+
+  <!-- Декоративные сердечки -->
+  <g fill="#fff5f1" opacity=".8">
+    <path d="M92 145 C65 115 30 151 92 197 C154 151 119 115 92 145Z"/>
+    <path d="M421 105 C403 84 378 110 421 143 C464 110 439 84 421 105Z"/>
+    <path d="M415 335 C400 317 380 339 415 367 C450 339 430 317 415 335Z"/>
+  </g>
+
+  <!-- Тень -->
+  <ellipse cx="255" cy="429" rx="151" ry="25"
+           fill="#a85d72" opacity=".22" filter="url(#shadow)"/>
 
   <!-- Ушки -->
-  <circle cx="151" cy="145" r="65" fill="#EFA65F"/>
-  <circle cx="361" cy="145" r="65" fill="#EFA65F"/>
-  <circle cx="151" cy="145" r="36" fill="#F6B2A5"/>
-  <circle cx="361" cy="145" r="36" fill="#F6B2A5"/>
+  <circle cx="158" cy="157" r="67" fill="#e99155"/>
+  <circle cx="158" cy="157" r="39" fill="#e9a1a5"/>
+  <circle cx="354" cy="157" r="67" fill="#e99155"/>
+  <circle cx="354" cy="157" r="39" fill="#e9a1a5"/>
 
   <!-- Тело -->
-  <ellipse cx="256" cy="315" rx="180" ry="170" fill="#F4B66F"/>
+  <ellipse cx="256" cy="293" rx="157" ry="145" fill="url(#fur)"/>
+
+  <!-- Животик -->
+  <ellipse cx="256" cy="350" rx="91" ry="77" fill="url(#cream)"/>
+
+  <!-- Голова -->
+  <ellipse cx="256" cy="237" rx="139" ry="127" fill="url(#fur)"/>
 
   <!-- Мордочка -->
-  <ellipse cx="256" cy="310" rx="133" ry="112" fill="#FFF0D9"/>
-
-  <!-- Щёчки -->
-  <ellipse cx="158" cy="310" rx="42" ry="29" fill="#F5A6A1"/>
-  <ellipse cx="354" cy="310" rx="42" ry="29" fill="#F5A6A1"/>
+  <ellipse cx="256" cy="278" rx="94" ry="66" fill="url(#cream)"/>
 
   <!-- Глазки -->
-  <ellipse cx="205" cy="248" rx="19" ry="25" fill="#39251D"/>
-  <ellipse cx="307" cy="248" rx="19" ry="25" fill="#39251D"/>
-  <circle cx="211" cy="239" r="7" fill="white"/>
-  <circle cx="313" cy="239" r="7" fill="white"/>
+  <ellipse cx="207" cy="224" rx="16" ry="21" fill="#49302b"/>
+  <ellipse cx="305" cy="224" rx="16" ry="21" fill="#49302b"/>
+  <g fill="#fff">
+    <circle cx="212" cy="217" r="6"/>
+    <circle cx="310" cy="217" r="6"/>
+  </g>
+
+  <!-- Щёчки -->
+  <ellipse cx="166" cy="267" rx="29" ry="18" fill="#ee91a1" opacity=".85"/>
+  <ellipse cx="346" cy="267" rx="29" ry="18" fill="#ee91a1" opacity=".85"/>
 
   <!-- Носик -->
-  <path d="M244 286 Q256 276 268 286 Q256 305 244 286" fill="#E98C91"/>
+  <path d="M244 267 Q256 256 268 267 Q256 284 244 267Z"
+        fill="#b96d70"/>
 
-  <!-- Ротик -->
-  <path d="M256 302 Q245 320 232 313 M256 302 Q267 320 280 313"
-        fill="none" stroke="#8B5140" stroke-width="5" stroke-linecap="round"/>
+  <!-- Улыбка -->
+  <path d="M256 280 Q243 300 230 286 M256 280 Q269 300 282 286"
+        fill="none" stroke="#805047" stroke-width="5"
+        stroke-linecap="round"/>
 
   <!-- Лапки -->
-  <ellipse cx="177" cy="445" rx="38" ry="23" fill="#FFF0D9"/>
-  <ellipse cx="335" cy="445" rx="38" ry="23" fill="#FFF0D9"/>
+  <ellipse cx="166" cy="354" rx="34" ry="22"
+           fill="#f5b66e" transform="rotate(-25 166 354)"/>
+  <ellipse cx="346" cy="354" rx="34" ry="22"
+           fill="#f5b66e" transform="rotate(25 346 354)"/>
+
+  <!-- Клубничка -->
+  <path d="M222 327 Q256 300 290 327
+           Q287 375 256 395 Q225 375 222 327Z"
+        fill="url(#berry)"/>
+
+  <!-- Листики клубники -->
+  <path d="M256 328 Q232 307 226 319 Q239 337 256 328
+           Q273 307 286 319 Q279 337 256 328Z"
+        fill="#789d68"/>
+
+  <!-- Косточки -->
+  <g fill="#ffe5a8">
+    <ellipse cx="239" cy="345" rx="3" ry="5"/>
+    <ellipse cx="273" cy="345" rx="3" ry="5"/>
+    <ellipse cx="250" cy="362" rx="3" ry="5"/>
+    <ellipse cx="267" cy="375" rx="3" ry="5"/>
+    <ellipse cx="240" cy="375" rx="3" ry="5"/>
+  </g>
+
+  <!-- Блики -->
+  <g fill="#fff" opacity=".8">
+    <path d="M110 245 l7 15 15 7 -15 7 -7 15 -7 -15 -15 -7 15 -7Z"/>
+    <path d="M397 211 l5 11 11 5 -11 5 -5 11 -5 -11 -11 -5 11 -5Z"/>
+  </g>
 </svg>
