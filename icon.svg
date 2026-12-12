@@ -1,17 +1,36 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <rect width="512" height="512" rx="120" fill="#f7eee7"/>
-  <ellipse cx="256" cy="285" rx="174" ry="157" fill="#d99c67"/>
-  <circle cx="145" cy="155" r="75" fill="#d99c67"/>
-  <circle cx="367" cy="155" r="75" fill="#d99c67"/>
-  <circle cx="145" cy="155" r="43" fill="#efb6b0"/>
-  <circle cx="367" cy="155" r="43" fill="#efb6b0"/>
-  <ellipse cx="256" cy="302" rx="139" ry="124" fill="#f5dfc6"/>
-  <ellipse cx="201" cy="270" rx="17" ry="21" fill="#463b36"/>
-  <ellipse cx="311" cy="270" rx="17" ry="21" fill="#463b36"/>
-  <ellipse cx="256" cy="315" rx="22" ry="16" fill="#a85f62"/>
-  <path d="M239 338 Q256 354 273 338" fill="none" stroke="#463b36" stroke-width="8" stroke-linecap="round"/>
-  <ellipse cx="151" cy="320" rx="29" ry="18" fill="#e9a5a0" opacity=".8"/>
-  <ellipse cx="361" cy="320" rx="29" ry="18" fill="#e9a5a0" opacity=".8"/>
-  <ellipse cx="256" cy="425" rx="92" ry="27" fill="#c68b5e"/>
-  <path d="M105 390 Q65 410 85 435" fill="none" stroke="#d99c67" stroke-width="22" stroke-linecap="round"/>
+  <rect width="512" height="512" rx="110" fill="#FFF2DF"/>
+
+  <!-- Ушки -->
+  <circle cx="151" cy="145" r="65" fill="#EFA65F"/>
+  <circle cx="361" cy="145" r="65" fill="#EFA65F"/>
+  <circle cx="151" cy="145" r="36" fill="#F6B2A5"/>
+  <circle cx="361" cy="145" r="36" fill="#F6B2A5"/>
+
+  <!-- Тело -->
+  <ellipse cx="256" cy="315" rx="180" ry="170" fill="#F4B66F"/>
+
+  <!-- Мордочка -->
+  <ellipse cx="256" cy="310" rx="133" ry="112" fill="#FFF0D9"/>
+
+  <!-- Щёчки -->
+  <ellipse cx="158" cy="310" rx="42" ry="29" fill="#F5A6A1"/>
+  <ellipse cx="354" cy="310" rx="42" ry="29" fill="#F5A6A1"/>
+
+  <!-- Глазки -->
+  <ellipse cx="205" cy="248" rx="19" ry="25" fill="#39251D"/>
+  <ellipse cx="307" cy="248" rx="19" ry="25" fill="#39251D"/>
+  <circle cx="211" cy="239" r="7" fill="white"/>
+  <circle cx="313" cy="239" r="7" fill="white"/>
+
+  <!-- Носик -->
+  <path d="M244 286 Q256 276 268 286 Q256 305 244 286" fill="#E98C91"/>
+
+  <!-- Ротик -->
+  <path d="M256 302 Q245 320 232 313 M256 302 Q267 320 280 313"
+        fill="none" stroke="#8B5140" stroke-width="5" stroke-linecap="round"/>
+
+  <!-- Лапки -->
+  <ellipse cx="177" cy="445" rx="38" ry="23" fill="#FFF0D9"/>
+  <ellipse cx="335" cy="445" rx="38" ry="23" fill="#FFF0D9"/>
 </svg>
