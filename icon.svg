@@ -43,4 +43,37 @@
 
   <!-- ОГРОМНЫЕ ХОМЯЧЬИ ЩЁКИ -->
   <ellipse cx="159" cy="281" rx="68" ry="62" fill="#fff0d9"/>
-  <ellipse cx="353" cy="281" rx="68" ry="62" fill
+  <ellipse cx="353" cy="281" rx="68" ry="62" fill="#fff0d9"/>
+
+  <ellipse cx="159" cy="281" rx="54" ry="48" fill="#f7d8c0" opacity=".35"/>
+  <ellipse cx="353" cy="281" rx="54" ry="48" fill="#f7d8c0" opacity=".35"/>
+
+  <!-- Глазки -->
+  <ellipse cx="211" cy="218" rx="16" ry="21" fill="#49302b"/>
+  <ellipse cx="301" cy="218" rx="16" ry="21" fill="#49302b"/>
+
+  <g fill="#fff">
+    <circle cx="216" cy="211" r="6"/>
+    <circle cx="306" cy="211" r="6"/>
+  </g>
+
+  <!-- Румяные щёчки -->
+  <ellipse cx="151" cy="290" rx="27" ry="20" fill="#ee91a1" opacity=".85"/>
+  <ellipse cx="361" cy="290" rx="27" ry="20" fill="#ee91a1" opacity=".85"/>
+
+  <!-- Носик -->
+  <path d="M244 270 Q256 258 268 270 Q256 287 244 270Z"
+        fill="#b96d70"/>
+
+  <!-- Улыбка -->
+  <path d="M256 284 Q243 303 230 290
+           M256 284 Q269 303 282 290"
+        fill="none" stroke="#805047"
+        stroke-width="5" stroke-linecap="round"/>
+
+  <!-- Блики -->
+  <g fill="#fff" opacity=".8">
+    <path d="M110 245 l7 15 15 7 -15 7 -7 15 -7 -15 -15 -7 15 -7Z"/>
+    <path d="M397 211 l5 11 11 5 -11 5 -5 11 -5 -11 -11 -5 11 -5Z"/>
+  </g>
+</svg>
